@@ -28,8 +28,15 @@ Dawarich users who also want Traccar have two options today:
 |---|---|
 | Point the phone **straight at Dawarich's** `/api/v1/traccar/points` endpoint | Traccar itself: no live map, no geofences or alerts, no hardware trackers, no Home Assistant integration. |
 | Use Traccar's built-in **`forward.url`** to push each position to Dawarich | One HTTP request per position; positions can be lost while Dawarich is down or restarting; awkward to send different devices to different Dawarich users; no way to backfill history. |
+| **Fan out from the phone**: a client that uploads each fix to several services at once (for example [Colota](https://github.com/dietrichmax/colota) on Android) | Works only for phones that run that client (hardware trackers and other platforms are left out); every destination keeps its own copy, so copies drift and none can be rebuilt from another; each phone holds a credential for every destination, and every destination must be reachable from the internet; adding or changing a destination means touching every phone. |
 
 This bridge is for when you want **both**: Traccar in front, Dawarich as the timeline.
+Traccar stays the one place every device reports to, including hardware trackers that
+only Traccar understands, and the bridge copies from there.
+
+Phone-side fan-out has real advantages too: there is no bridge to run, and Dawarich
+still gets data while Traccar is down. If every device you track is a phone that can run
+such a client and you don't need Traccar's features, it is a simpler setup.
 
 ## Benefits
 
